@@ -98,8 +98,8 @@ class TelegramSyncEngine:
         if text.startswith("/start") or text.startswith("/help"):
             help_text = (
                 "🚀 **CyDrive Cloud Storage Engine v2.0**\n"
-                "Developed by Cynet Security Team (https://cynetx.ir)\n\n"
-                "**Available Commands:**\n"
+                "Desenvolvido pela Cynet Security Team (https://cynetx.ir)\n\n"
+                "**Comandos disponíveis:**\n"
                 "📊 `/stats` - View cloud storage analytics\n"
                 "🔍 `/search <query>` - Search files in your drive\n"
                 "📥 `/get <filename>` - Download a file directly\n"

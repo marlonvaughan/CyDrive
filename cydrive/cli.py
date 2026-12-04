@@ -83,8 +83,8 @@ class CyDriveCLI:
             print(f"[+] WebDAV Server: http://{webdav_ip}:{config.webdav_host}")
             print(f"[+] Web UI: http://{web_ui_ip}:{config.web_ui_port}")
             print(f"[+] Mounted Drive: {config.drive_letter}")
-            print(f"[+] Local Disk Footprint: 0 Bytes (Pure Cloud)")
-            print(f"[+] Total Files: {stats['total_files']} ({size_mb:.2f} MB)")
+            print(f"[+] Uso local em disco: 0 Bytes (nuvem pura)")
+            print(f"[+] Total de arquivos: {stats['total_files']} ({size_mb:.2f} MB)")
 
     def run(self):
         parser = argparse.ArgumentParser(description="CyDrive Cloud Storage Engine")
@@ -147,7 +147,7 @@ class CyDriveCLI:
                 WindowsMounter.optimize_webdav_registry()
                 success, msg = WindowsMounter.mount_drive(config.drive_letter, f"http://{config.webdav_host}:{config.webdav_port}")
                 if success:
-                    print(f"✅ Auto-Mounted {config.drive_letter} Virtual Drive in Windows Explorer")
+                    print(f"✅ Auto-Mounted {config.drive_letter} no Windows Explorer")
             elif UnixMounter.is_linux() or UnixMounter.is_macos():
                 success, msg = UnixMounter.mount_drive(None, f"http://{config.webdav_host}:{config.webdav_port}")
                 if success:

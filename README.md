@@ -1,82 +1,81 @@
-# 🚀 سای‌درایو (CyDrive)
+# 🚀 CyDrive
 
 <div align="center">
 
 ![CyDrive Banner](./assets/banner.jpg)
 
-### **تبدیل تلگرام به هارد دیسک ابری نامحدود و درایو بومی ویندوز**
-*توسعه‌داده‌شده توسط تیم امنیت سایبری ساینت (**[Cynet Security Team](https://cynetx.ir)**)*
+### **Transforme o Telegram em um HD na Nuvem Ilimitado e Drive Virtual Nativo no Windows/Linux**
+*Criado originalmente por **[Cynet Security Team](https://cynetx.ir)** • Fork mantido por **[@marlonvaughan](https://github.com/marlonvaughan/CyDrive)***
 
-[![Version](https://img.shields.io/badge/CyDrive-v2.0%20Pure%20Cloud-00f3ff?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/thecynetx/CyDrive)
+[![Version](https://img.shields.io/badge/CyDrive-v2.0%20Pure%20Cloud-00f3ff?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/marlonvaughan/CyDrive)
 [![Python Version](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://python.org)
 [![Telegram MTProto](https://img.shields.io/badge/Telegram-MTProto%20Engine-26A5E4?logo=telegram&logoColor=white&style=for-the-badge)](https://telegram.org)
 [![Protocol WebDAV](https://img.shields.io/badge/Protocol-Native%20WebDAV-FFA500?style=for-the-badge)](https://en.wikipedia.org/wiki/WebDAV)
 [![Web Dashboard](https://img.shields.io/badge/Dashboard-Cyberpunk%20UI%20(8088)-00f3ff?style=for-the-badge)](http://127.0.0.1:8088)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00ff88.svg?style=for-the-badge)](LICENSE)
 
-[🌐 English Documentation](README_EN.md) • [چرا CyDrive؟](#-چرا-cydrive) • [قابلیت‌های کلیدی](#-امکانات-و-قابلیت‌های-برجسته) • [آموزش راه‌اندازی](#-آموزش-گام‌به‌گام-۰-تا-۱۰۰-راه‌اندازی) • [داشبورد وب](#-داشبورد-تحت-وب-سایبرپانکی) • [دستورات ترمینال](#-رابط-خط-فرمان-و-ابزارهای-cli) • [سوالات متداول](#-سوالات-متداول-و-عیب‌یابی-faqs)
+[🇺🇸 Read in English](README.md) • [Por que usar o CyDrive?](#-por-que-usar-o-cydrive) • [Recursos Principais](#-recursos-e-funcionalidades) • [Guia de Instalação](#-guia-passo-a-passo-de-instalação) • [Painel Web](#-painel-web-cyberpunk) • [Comandos CLI](#-comandos-de-terminal-cli) • [Perguntas Frequentes](#-perguntas-frequentes-e-solução-de-problemas-faq)
 
 </div>
 
 ---
 
-## 💡 چرا CyDrive؟
+## 💡 Por que usar o CyDrive?
 
-بیایید واقع‌بین باشیم: **اشتراک‌های سرویس‌های ابری خارجی (مثل گوگل‌درایو، دراپ‌باکس و وان‌درایو) بسیار گران هستند و حجم‌های رایگان آن‌ها به شکلی خنده‌دار کم است!**  
-گوگل‌درایو فقط ۱۵ گیگابایت فضای اشتراکی با جیمیل می‌دهد، دراپ‌باکس فقط ۲ گیگابایت حجم دارد و برای پلن‌های چند ترابایتی باید ماهانه هزینه‌های سنگین دلاری پرداخت کنید.
+Sejamos realistas: **assinaturas de armazenamento em nuvem são caras e os planos gratuitos têm espaço muito limitado.**  
+O Google Drive oferece apenas 15 GB (compartilhados com o Gmail), o Dropbox oferece 2 GB e planos de vários terabytes exigem mensalidades altas.
 
-در سوی دیگر، **سرورهای قدرتمند تلگرام، فضای ابری نامحدود، پرسرعت، رایگان و فوق‌العاده پایداری را در اختیار کاربران قرار داده‌اند.**  
-اما استفاده سنتی از تلگرام به عنوان درایو ابری همیشه یک چالش خسته‌کننده بود:
-- ریختن فایل‌ها در «پیام‌های ذخیره‌شده (Saved Messages)» چت شما را به یک انبار بی‌نظم، شلوغ و غیرقابل‌جستجو تبدیل می‌کرد.
-- هیچ ساختار پوشه‌بندی درختی (Folder / Subfolder) در تلگرام وجود نداشت.
-- برای هر بار استفاده یا مشاهده فایل‌ها، باید برنامه تلگرام را باز کرده و فایل‌ها را به صورت دستی دانلود و در ویندوز ذخیره می‌کردید.
+Por outro lado, **os servidores do Telegram oferecem armazenamento em nuvem praticamente ilimitado, rápido, gratuito e estável.**  
+Porém, usar o Telegram manualmente como disco na nuvem sempre foi pouco prático:
+- Jogar arquivos em "Mensagens Salvas" transforma o chat em um depósito desorganizado e difícil de pesquisar.
+- Não existe estrutura hierárquica de pastas e subpastas.
+- Para abrir ou visualizar arquivos, era preciso abrir o app do Telegram, baixar tudo manualmente e ocupar espaço no disco local.
 
-**پروژه CyDrive این معضل را یک‌بار برای همیشه حل کرده است.** این نرم‌افزار، چت تلگرام شما را مستقیماً به یک **درایو هارد دیسک واقعی در ویندوز (مانند درایو `Y:`)** تبدیل می‌کند!
+**O CyDrive resolve esse problema de uma vez por todas.** Ele transforma o chat do seu bot do Telegram diretamente em uma **unidade de disco de rede real no Windows (como a letra `Y:`) e no Linux (`~/CyDrive`)**!
 
-فقط کافیست یک پوشه حجیم را با موس بکشید و داخل درایو `Y:` ویندوز رها کنید؛ CyDrive ساختار پوشه‌ها را در دیتابیس هوشمند SQLite ثبت کرده و فایل‌ها را با پروتکل پرسرعت MTProto در تلگرام آپلود می‌کند. همچنین اگر بیرون از منزل باشید و با گوشی عکسی را به ربات تلگرام خود بفرستید، به محض بازگشت به خانه، آن عکس بدون نیاز به هیچ کابل یا نرم‌افزار جانبی داخل درایو `Y:` کامپیوترتان آماده استفاده است — **همه‌چیز بدون اشغال حتی ۱ بایت از فضای هارد دیسک فیزیکی سیستم شما!**
+Basta arrastar uma pasta pesada com o mouse e soltá-la dentro do drive `Y:` no Windows Explorer; o CyDrive indexa a árvore de pastas em um banco SQLite leve e envia os arquivos em segundo plano pelo protocolo MTProto de alta velocidade. Se você estiver fora de casa e enviar uma foto pelo celular para o seu bot, ao chegar no computador ela já estará pronta dentro do drive `Y:` — **tudo isso sem ocupar sequer 1 byte do seu HD físico!**
 
 ---
 
-## ⚡ مقایسه جامع: چرا CyDrive بی‌رقیب است؟
+## ⚡ Comparativo: Por que o CyDrive se destaca
 
-| قابلیت | 📁 CyDrive (نسخه ۲) | 📦 Google Drive / Dropbox | 💬 تلگرام ساده (Saved Messages) |
+| Recurso | 📁 CyDrive (v2.0) | 📦 Google Drive / Dropbox | 💬 Telegram Comum (Mensagens Salvas) |
 |---|---|---|---|
-| **ظرفیت ذخیره‌سازی** | **نامحدود و رایگان (Unlimited)** | ۲ تا ۱۵ گیگابایت (رایگان) | نامحدود و رایگان |
-| **ادغام در This PC ویندوز** | **درایو اختصاصی مستقل (`Y:`)** | نیازمند نرم‌افزارهای سنگین سینک | ❌ ندارد (فقط درون چت تلگرام) |
-| **استریم ابری بدون پر شدن هارد** | ✅ استریم زنده (Zero-Disk Bloat) | ⚠️ نیازمند پلن‌های پولی (Smart Sync) | ❌ باید کل فایل دانلود شود |
-| **حداکثر حجم هر فایل** | **۲ گیگابایت (یا نامحدود با Chunking)** | ۱۵ گیگابایت (رایگان) / ۵ ترابایت | ۲ گیگابایت (۴ گیگ در پریمیوم) |
-| **پوشه‌بندی درختی و تودرتو** | ✅ دیتابیس سلسله‌مراتبی SQLite | ✅ دارد | ❌ ندارد (جریان چت خطی) |
-| **نیاز به درایورهای سنگین کرنل** | ❌ **خیر (WebDAV بومی ویندوز)** | ⚠️ بله (درایورهای مجازی فایل‌سیستم) | ❌ خیر |
-| **پنل وب اختصاصی با پلیر مدیا** | ✅ داشبورد سایبرپانکی مدرن (`:8088`) | ✅ پنل وب استاندارد | ⚠️ فقط پلیر داخلی تلگرام |
-| **رمزنگاری سمت کاربر (Zero-Knowledge)** | ✅ اختیاری با الگوریتم AES-256-GCM | ❌ رمزنگاری اختصاصی سمت سرور | ⚠️ پروتکل MTProto سرور |
+| **Capacidade de Armazenamento** | **Ilimitada e Gratuita** | 2 GB a 15 GB (Gratuito) | Ilimitada e Gratuita |
+| **Integração no "Este Computador" (Windows)** | **Unidade dedicada independente (`Y:`)** | Exige clientes pesados de sincronização | ❌ Não possui (apenas no chat) |
+| **Streaming na Nuvem sem encher o HD** | ✅ Streaming sob demanda (Zero-Disk) | ⚠️ Exige planos pagos (Smart Sync) | ❌ Precisa baixar o arquivo inteiro |
+| **Tamanho Máximo por Arquivo** | **2 GB (ou Ilimitado com Chunking)** | 15 GB (Gratuito) / 5 TB | 2 GB (4 GB no Premium) |
+| **Pastas e Subpastas Aninhadas** | ✅ Banco hierárquico SQLite VFS | ✅ Sim | ❌ Não possui (chat linear) |
+| **Dependência de Drivers de Kernel** | ❌ **Nenhuma (WebDAV nativo do SO)** | ⚠️ Sim (drivers virtuais de sistema de arquivos) | ❌ Nenhuma |
+| **Painel Web com Player de Mídia** | ✅ Dashboard Cyberpunk moderno (`:8088`) | ✅ Painel web padrão | ⚠️ Apenas player interno do app |
+| **Criptografia Ponta a Ponta (Zero-Knowledge)** | ✅ Opcional com AES-256-GCM | ❌ Criptografia proprietária no servidor | ⚠️ Criptografia MTProto do servidor |
 
 ---
 
-## ✨ امکانات و قابلیت‌های برجسته
+## ✨ Recursos e Funcionalidades
 
-- 🔄 **همگام‌سازی دوطرفه بلادرنگ (Two-Way Sync):**  
-  فایل یا پوشه‌ای را داخل درایو `Y:` ویندوز کپی کنید؛ بلافاصله در پس‌زمینه به تلگرام آپلود می‌شود. اگر فایلی را در تلگرام برای ربات بفرستید، بلافاصله در درایو `Y:` و پنل وب ظاهر می‌شود.
-- 📁 **درایو مجازی بومی ویندوز (`Y:`):**  
-  در کنار درایوهای `C:` و `D:` در پنجره **This PC** ویندوز اکسپلورر دیده می‌شود. هنگام اجرای برنامه خودکار متصل (Mount) و هنگام خروج بدون دردسر جدا (Unmount) می‌شود.
-- 🌐 **داشبورد تحت وب سایبرپانکی (`http://127.0.0.1:8088`):**  
-  رابط کاربری مدرن با تم تاریک، انیمیشن‌های شیشه‌ای (Glassmorphism)، عقربه حجم مصرفی و آمار لحظه‌ای.  
-  **پخش آنلاین مدیا:** تماشای فیلم‌های MP4، گوش دادن به موزیک‌های FLAC/MP3 و نمایش عکس‌ها داخل مرورگر بدون نیاز به دانلود کل فایل!
-- 🗄️ **موتور فراداده فوق‌سریع SQLite WAL:**  
-  ثبت ساختار درختی پوشه‌ها، هش SHA-256 فایل‌ها و شناسه‌های پیام در تلگرام. جستجو و فیلتر میان صدها هزار فایل در کسری از میلی‌ثانیه.
-- 👁️ **مانیتورینگ رویدادهای فایل‌سیستم با `watchdog`:**  
-  مصرف نزدیک به صفر پردازنده (بدون استفاده از حلقه‌های سنگین `os.walk`). مجهز به الگوریتم بررسی پایداری و باز بودن فایل (`is_file_ready`) برای جلوگیری از آپلود فایل‌های ناقص حین کپی.
-- 🧩 **تقسیم خودکار فایل‌های بسیار حجیم (Chunking بالای ۲ گیگابایت):**  
-  امکان آپلود و نگهداری فایل‌های سنگین (۵، ۲۰ یا ۵۰ گیگابایت) با تقسیم خودکار به پارت‌های استاندارد و اسمبل نامرئی هنگام دانلود.
-- 🤖 **ربات هوشمند کنترل از راه دور:**  
-  - دستور `/stats` برای گزارش حجم کل ابری و تعداد فایل‌های ذخیره‌شده.  
-  - دستور `/search <نام_فایل>` برای جستجوی سریع در دیتابیس درایو.  
-  - دستور `/get <نام_فایل>` برای دانلود مستقیم هر فایلی از روی گوشی.
-- 🔐 **رمزنگاری امن سمت کلاینت (اختیاری):**  
-  رمزنگاری فوق‌العاده امن سرتاسری با استاندارد نظامی AES-256-GCM؛ فایل‌ها پیش از خروج از کامپیوتر رمزگذاری می‌شوند و حتی تلگرام هم محتوای آن‌ها را نمی‌بیند.
+- 🔄 **Sincronização Bidirecional em Tempo Real:**  
+  Copie um arquivo ou pasta para o drive `Y:` no Windows e ele é enviado automaticamente para o Telegram em segundo plano. Envie um arquivo para o bot pelo Telegram e ele aparece na hora no drive `Y:` e no painel web.
+- 📁 **Drive Virtual Nativo do Windows (`Y:`):**  
+  Aparece ao lado de `C:` e `D:` em **Este Computador** no Windows Explorer. Conecta (Mount) automaticamente ao iniciar e desconecta (Unmount) de forma limpa ao fechar.
+- 🌐 **Painel Web Cyberpunk (`http://127.0.0.1:8088`):**  
+  Interface moderna em tema escuro com efeito glassmorphism, medidor de armazenamento, estatísticas em tempo real, área de arrastar e soltar e **player de mídia online**: assista a vídeos MP4/MKV, ouça músicas FLAC/MP3 e visualize imagens direto no navegador sem baixar o arquivo completo!
+- 🗄️ **Motor de Metadados SQLite WAL de Alta Velocidade:**  
+  Registra a estrutura hierárquica de pastas, hashes SHA-256 e IDs das mensagens no Telegram. Busca e filtragem entre centenas de milhares de arquivos em frações de milissegundo.
+- 👁️ **Monitoramento por Eventos de Sistema de Arquivos (`watchdog`):**  
+  Uso de CPU próximo de zero (sem loops pesados de `os.walk`). Conta com verificação de estabilidade do arquivo (`is_file_ready`) para evitar uploads incompletos durante a cópia.
+- 🧩 **Divisão Automática de Arquivos Grandes (Chunking > 2 GB):**  
+  Permite enviar e armazenar arquivos gigantes (5 GB, 20 GB ou 50 GB+) dividindo-os em partes padrão e remontando-os de forma transparente no download.
+- 🤖 **Bot Inteligente para Controle Remoto no Telegram:**  
+  - `/stats` — exibe o volume total na nuvem e a quantidade de arquivos armazenados.
+  - `/search <nome_arquivo>` — busca rápida no banco de dados do drive.
+  - `/get <nome_arquivo>` — baixa qualquer arquivo diretamente para o seu celular.
+- 🔐 **Criptografia no Lado do Cliente (Opcional):**  
+  Criptografia ponta a ponta AES-256-GCM: os arquivos são criptografados localmente antes de sair do computador, garantindo que nem mesmo o Telegram tenha acesso ao conteúdo.
 
 ---
 
-## 🏗️ معماری و سازوکار درونی سیستم
+## 🏗️ Arquitetura e Funcionamento Interno
 
 ```mermaid
 flowchart TD
@@ -110,120 +109,120 @@ flowchart TD
 
 ---
 
-## 🚀 آموزش گام‌به‌گام ۰ تا ۱۰۰ راه‌اندازی
+## 🚀 Guia Passo a Passo de Instalação
 
-برای راه‌اندازی CyDrive فقط به ۵ دقیقه زمان نیاز دارید. مراحل زیر را به ترتیب دنبال کنید:
+Configurar o CyDrive leva menos de 5 minutos. Siga as etapas abaixo em ordem:
 
-### گام ۱: ساخت ربات و دریافت توکن تلگرام (کمتر از ۱ دقیقه)
-1. برنامه تلگرام را باز کنید و وارد ربات رسمی **[@BotFather](https://t.me/BotFather)** شوید.
-2. دکمه **Start** را بزنید و سپس دستور `/newbot` را ارسال کنید.
-3. یک **نام نمایشی** برای ربات خود بنویسید (مثلاً: `My Personal Drive`).
-4. یک **یوزرنیم یکتا** که آخر آن عبارت `bot` داشته باشد انتخاب کنید (مثلاً: `MyCloud_Fast_bot`).
-5. ربات BotFather یک توکن با ساختار زیر به شما تحویل می‌دهد:
+### Passo 1: Criar um Bot e obter o Token no Telegram (menos de 1 minuto)
+1. Abra o Telegram e inicie uma conversa com o bot oficial **[@BotFather](https://t.me/BotFather)**.
+2. Clique em **Start** e envie o comando `/newbot`.
+3. Digite um **nome de exibição** para o bot (ex.: `Meu Drive Pessoal`).
+4. Escolha um **nome de usuário único** terminado em `bot` (ex.: `MinhaNuvem_Fast_bot`).
+5. O BotFather enviará um token no formato abaixo:
 
 ```text
 7123456789:ABCdefGhIJKlmNoPQRstuVWXyz_123456
 ```
 
-این توکن را کپی کنید و در جایی نگه دارید.
+Copie e guarde esse token em local seguro.
 
-### گام ۲: دریافت شناسه کاربری (Chat ID)
-1. در تلگرام وارد ربات **[@userinfobot](https://t.me/userinfobot)** شوید و دکمه **Start** را بزنید.
-2. این ربات یک پیام حاوی شناسه عددی اکانت شما (مانند `123456789`) ارسال می‌کند. این عدد، همان **Chat ID** شماست.
-3. در نهایت، وارد چت ربات جدیدی که در گام اول ساختید شوید و روی دکمه **Start** کلیک کنید تا ربات اجازه ارسال پیام به شما را داشته باشد.
+### Passo 2: Obter seu Chat ID
+1. No Telegram, abra o bot **[@userinfobot](https://t.me/userinfobot)** e clique em **Start**.
+2. Ele responderá com o ID numérico da sua conta (ex.: `123456789`). Esse número é o seu **Chat ID**.
+3. Por fim, abra o chat do bot que você criou no Passo 1 e clique em **Start** para autorizá-lo a enviar mensagens para você.
 
-### گام ۳: دانلود پروژه و نصب پکیج‌ها
+### Passo 3: Baixar o Projeto e Instalar as Dependências
 
-**🪟 در ویندوز (Windows PowerShell / CMD):**
+**🪟 No Windows (PowerShell / CMD):**
 
 ```bash
-git clone https://github.com/thecynetx/CyDrive.git
+git clone https://github.com/marlonvaughan/CyDrive.git
 cd CyDrive
 pip install -r requirements.txt
 python main.py
 ```
 
-**🐧 در سرورهای لینوکس (Ubuntu 22+/24+, Debian 12+, CentOS VPS):**
+**🐧 Em Servidores Linux (Ubuntu 22+/24+, Debian 12+, CentOS VPS):**
 
 ```bash
-# نصب پیش‌نیازها
+# Instalar pré-requisitos
 sudo apt update && sudo apt install -y python3 python3-pip python3-venv git
 
-# کلون و ورود به پوشه
-git clone https://github.com/thecynetx/CyDrive.git
+# Clonar e acessar a pasta
+git clone https://github.com/marlonvaughan/CyDrive.git
 cd CyDrive
 
-# روش اول (پیشنهادی و بدون تداخل با پکیج‌های دبیان):
+# Opção 1 (Recomendada, evita conflitos com pacotes do sistema):
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 python3 main.py
 
-# روش دوم (نصب مستقیم روی کل سرور بدون محیط مجازی):
+# Opção 2 (Instalação global sem ambiente virtual):
 pip install -r requirements.txt --break-system-packages --ignore-installed
 python3 main.py
 ```
 
-### گام ۴: اجرای جادویی CyDrive
+### Passo 4: Assistente de Configuração Inicial
 
-* **در اولین اجرا چه رخ می‌دهد؟**
-  1. بنر شیک و ترمینال رنگی ساینت بالا می‌آید.
-  2. برنامه از شما **Bot Token** و سپس **Chat ID** را می‌پرسد.
-  3. در ویندوز حرف درایو (پیش‌فرض `Y:`) و در لینوکس دسترسی عمومی وب‌پنل برای VPS سوال می‌شود.
-  4. برنامه به طور خودکار تنظیمات را ذخیره کرده، درایو ابری را متصل نموده و تمام سرویس‌ها را اجرا می‌کند!
+* **O que acontece na primeira execução?**
+  1. O banner do CyDrive é exibido no terminal.
+  2. O assistente solicita seu **Bot Token** e depois o **Chat ID**.
+  3. No Windows, pergunta a letra da unidade (padrão `Y:`); no Linux, pergunta se o painel web deve ficar acessível externamente na VPS.
+  4. As configurações são salvas automaticamente, o drive na nuvem é montado e todos os serviços são iniciados!
 
 ---
 
-## 🐧 ۳ روش استفاده از CyDrive در سرورهای لینوکس (VPS / Ubuntu / Debian / CentOS)
+## 🐧 3 Formas de Usar o CyDrive em Servidores Linux (VPS / Ubuntu / Debian / CentOS)
 
-در لینوکس بر خلاف ویندوز مفهوم «حرف درایو» وجود ندارد؛ بلکه درایو ابری ساینت به ۳ روش فوق‌العاده کاربردی در اختیارتان قرار می‌گیرد:
+No Linux, diferente do Windows, não existe conceito de "letra de unidade" (`Y:`). Em vez disso, o CyDrive oferece 3 formas práticas de uso:
 
-### ۱. دسترسی از طریق داشبورد وب سایبرپانکی (ساده‌ترین روش برای VPS):
-روی هر دستگاهی (کامپیوتر یا موبایل) مرورگر خود را باز کرده و نشانی زیر را وارد کنید:  
-👉 **`http://YOUR_SERVER_IP:8088`**
-* **آپلود آسان:** فایل‌ها را مستقیماً با ماوس به داخل مرورگر بکشید و رها کنید تا در تلگرام ذخیره شوند.
-* **پلیر آنلاین مدیا:** ویدیوها (MP4/MKV) و آهنگ‌ها (MP3/FLAC) را بدون نیاز به دانلود، مستقیماً از روی تلگرام تماشا کنید یا بشنوید.
-* **جستجوی بلادرنگ:** هر فایلی را بر اساس نام در کسری از ثانیه پیدا کرده و با یک کلیک دانلود کنید.
+### 1. Acesso pelo Painel Web Cyberpunk (mais simples para VPS):
+Abra o navegador em qualquer dispositivo (PC ou celular) e acesse:  
+👉 **`http://IP_DO_SEU_SERVIDOR:8088`**
+* **Upload Fácil:** Arraste e solte arquivos direto no navegador para salvar no Telegram.
+* **Player de Mídia Online:** Assista a vídeos (MP4/MKV) e ouça músicas (MP3/FLAC) direto do Telegram sem precisar baixar tudo.
+* **Busca em Tempo Real:** Encontre qualquer arquivo pelo nome em milissegundos e baixe com um clique.
 
-### ۲. ماونت به عنوان یک پوشه ابری محلی در لینوکس (`~/CyDrive`):
-با نصب پکیج `davfs2`، یک پوشه اختصاصی متصل به کلود در مسیر `~/CyDrive` در اختیارتان قرار می‌گیرد:
+### 2. Montagem como Pasta Local na Nuvem (`~/CyDrive`):
+Com o pacote `davfs2`, uma pasta conectada à nuvem é montada em `~/CyDrive`:
 
 ```bash
-# نصب ماونتر WebDAV در لینوکس
+# Instalar montador WebDAV no Linux
 sudo apt install -y davfs2
 
-# اجرای CyDrive (پوشه ~/CyDrive خودکار ماونت می‌شود)
+# Executar o CyDrive (monta ~/CyDrive automaticamente)
 python3 main.py
 ```
 
-اکنون تمامی دستورات لینوکس مستقیماً روی تلگرام اعمال می‌شوند:
+Agora comandos comuns do Linux atuam diretamente na nuvem do Telegram:
 
 ```bash
-# کپی یک فایل حجیم به کلود تلگرام
+# Copier um backup grande para a nuvem do Telegram
 cp /var/backups/database.tar.gz ~/CyDrive/
 
-# مشاهده لیست فایل‌های موجود در فضای ابری
+# Listar arquivos armazenados na nuvem
 ls -la ~/CyDrive/
 ```
 
-### ۳. اتصال به Rclone و اسکریپت‌های خودکارسازی بکاپ سرور:
-سرور استاندارد WebDAV روی پورت `8080` فعال است. می‌توانید با ابزار قدرتمند **Rclone** آن را به عنوان یک ریموت کلود بی‌نهایت تعریف کنید:
+### 3. Integração com Rclone e Backups Automatizados:
+O servidor WebDAV padrão roda na porta `8080`. Você pode configurá-lo como um destino remoto ilimitado no **Rclone**:
 
 ```bash
-# دستور تنظیم rclone
+# Configurar o rclone
 rclone config
-# نوع: webdav | آدرس: http://127.0.0.1:8080 | vendor: other
+# Tipo: webdav | URL: http://127.0.0.1:8080 | vendor: other
 
-# سینک خودکار دایرکتوری سایت یا دیتابیس به تلگرام:
-rclone sync /var/www/html/ cydrive:/MySiteBackup/ -P
+# Sincronizar automaticamente a pasta de um site ou banco de dados para o Telegram:
+rclone sync /var/www/html/ cydrive:/MeuBackupSite/ -P
 ```
 
 ---
 
-## 🌐 داشبورد تحت وب سایبرپانکی
+## 🌐 Painel Web Cyberpunk
 
-پس از اجرای برنامه، مرورگر خود را باز کرده و وارد نشانی زیر شوید:  
-👉 **`http://127.0.0.1:8088`** (یا `http://YOUR_SERVER_IP:8088` روی سرور VPS)
+Com o programa em execução, abra o navegador e acesse:  
+👉 **`http://127.0.0.1:8088`** (ou `http://IP_DO_SEU_SERVIDOR:8088` em uma VPS)
 
 <div align="center">
 
@@ -233,7 +232,7 @@ rclone sync /var/www/html/ cydrive:/MySiteBackup/ -P
 
 ---
 
-## 💻 رابط خط فرمان و ابزارهای CLI
+## 💻 Comandos de Terminal (CLI)
 
 <div align="center">
 
@@ -241,146 +240,144 @@ rclone sync /var/www/html/ cydrive:/MySiteBackup/ -P
 
 </div>
 
-پروژه CyDrive دارای یک ابزار مدیریت جامع خط فرمان است:
+O CyDrive conta com uma ferramenta completa de linha de comando:
 
-| دستور | توضیح عملکرد |
+| Comando | Descrição |
 |---|---|
-| `python main.py run` | اجرای کامل تمام سرویس‌ها (WebDAV، تلگرام، پنل وب و ماونت خودکار درایو) |
-| `python main.py mount` | اتصال و ماونت درایو شبکه ویندوز (مانند درایو `Y:`) |
-| `python main.py unmount` | قطع اتصال و حذف ایمن درایو شبکه از ویندوز اکسپلورر |
-| `python main.py fix-reg` | بهینه‌سازی خودکار رجیستری ویندوز برای حذف محدودیت ۵۰ مگابایتی WebDAV (تا ۴ گیگابایت) |
-| `python main.py stats` | نمایش سریع آمار حجم ابری، تعداد فایل‌ها و وضعیت دیتابیس در ترمینال |
-| `python main.py setup` | اجرای مجدد ویزارد تعاملی دریافت و ویرایش توکن و تنظیمات |
+| `python main.py run` | Inicia todos os serviços (WebDAV, Telegram, Painel Web e montagem automática) |
+| `python main.py mount` | Conecta e monta a unidade de rede do Windows (ex.: `Y:`) |
+| `python main.py unmount` | Desconecta e remove a unidade de rede com segurança do Explorer |
+| `python main.py fix-reg` | Otimiza o Registro do Windows para remover o limite de 50 MB do WebDAV (libera até 4 GB) |
+| `python main.py stats` | Exibe no terminal estatísticas da nuvem, total de arquivos e status do banco |
+| `python main.py setup` | Executa novamente o assistente interativo de configuração de token e preferências |
 
 ---
 
-## 🔍 شفاف‌سازی ۱۰۰٪ صادقانه: چرا ویندوز مشخصات هارد من را نشان می‌دهد؟
+## 🔍 Explicação Técnica Transparente: Por que o Windows Mostra o Espaço do Meu HD Local?
 
-بسیاری از کاربران هنگام ماونت درایو شبکه در ویندوز اکسپلورر سوال می‌پرسند:  
-> *«چرا درایو `Y:` ظرفیت هارد اصلی من (مثلاً `Total size: 952 GB, Free: 263 GB`) را نشان می‌دهد؟ آیا هارد من اشغال می‌شود؟»*
+Muitos usuários perguntam ao montar a unidade de rede no Windows Explorer:  
+> *"Por que a unidade `Y:` mostra a capacidade do meu HD principal (ex.: `Tamanho total: 952 GB, Livre: 263 GB`)? Isso está ocupando meu disco?"*
 
-### 💡 پاسخ مهندسی و فنی (تضمین ۰ بایت اشغال دیسک):
+### 💡 Resposta Técnica (Garantia de 0 Byte em Disco):
 
-1. **علت رفتار ویندوز اکسپلورر:**  
-   درایوهای شبکه محلی (`127.0.0.1`) در ویندوز توسط سرویس پیش‌فرض `WebClient` ویندوز هدایت می‌شوند. در سیستم‌عامل ویندوز، نوار گرافیکی درایوهای شبکه محلی به عنوان یک رفتار پیش‌فرض ویندوز، نشانگر بصری را بر اساس ظرفیت درایو میزبان (`C:`) رندر می‌کند.
-2. **فایل‌ها در واقعیت کجا ذخیره می‌شوند؟**  
-   **۱۰۰٪ روی سرورهای ابری تلگرام.** در کامپیوتر شما، فایل فقط برای چند ثانیه هنگام انتقال به عنوان بافر موقت قرار می‌گیرد و به محض اتمام آپلود به تلگرام، **به صورت خودکار و بلافاصله از روی هارد پاک (Delete) می‌شود.**
-3. **آزمایش اثبات برای اطمینان شما:**
-   - حجم خالی درایو `C:` خود را یادداشت کنید (مثلاً `۲۶۳.۱ گیگابایت`).
-   - یک فایل حجیم (مثلاً ۵۰۰ مگابایت یا ۱ گیگابایت فیلم) را داخل درایو `Y:` کپی کنید.
-   - پس از مشاهده پیام `✅ [CLOUD UPLOAD] Successfully uploaded`، حجم درایو `C:` را دوباره چک کنید.
-   - خواهید دید که **حجم درایو C شما دقیقاً همان ۲۶۳.۱ گیگابایت مانده است** و پوشه پروژه دقیقاً **۰ بایت** است!
+1. **Motivo do comportamento do Windows Explorer:**  
+   Unidades de rede em loopback local (`127.0.0.1`) no Windows são gerenciadas pelo serviço nativo `WebClient`. Por padrão, o Windows renderiza a barra visual de capacidade dessas unidades usando os valores da unidade principal do sistema (`C:`).
+2. **Onde os arquivos ficam realmente armazenados?**  
+   **100% nos servidores em nuvem do Telegram.** No seu computador, o arquivo passa apenas por um buffer temporário durante os segundos de transferência e é **apagado automaticamente do disco assim que o envio termina.**
+3. **Teste prático para comprovar:**
+   - Anote o espaço livre da unidade `C:` (ex.: `263,1 GB`).
+   - Copie um arquivo grande (ex.: um vídeo de 500 MB ou 1 GB) para a unidade `Y:`.
+   - Após ver a mensagem `✅ [CLOUD UPLOAD] Successfully uploaded`, verifique o espaço de `C:` novamente.
+   - Você verá que o **espaço livre em `C:` continua exatamente `263,1 GB`** e a pasta do projeto ocupa **0 bytes** de arquivos!
 
 ---
 
-## 🧪 تست‌های خودکار و اعتبارسنجی کیفیت (Testing)
+## 🧪 Testes Automatizados
 
-پروژه CyDrive دارای یک سوییت کامل از تست‌های خودکار است که سلامت تمام ماژول‌ها را ارزیابی می‌کند:
+O CyDrive inclui uma suíte de testes automatizados para validar todos os módulos:
 
 ```bash
-# اجرای تمامی تست‌های یکپارچه‌سازی و اعتبارسنجی
+# Executar todos os testes unitários e de integração
 python -m unittest discover tests
 ```
 
 ---
 
-## ❓ سوالات متداول و عیب‌یابی (FAQs)
+## ❓ Perguntas Frequentes e Solução de Problemas (FAQ)
 
 <details>
-<summary><strong>س: هنگام انتقال فایل‌های بالای ۵۰ مگابایت در ویندوز، ارور «File size exceeds the limit allowed» می‌گیرم. راه‌حل چیست؟</strong></summary>
+<summary><strong>P: Ao cópiar arquivos acima de 50 MB no Windows, recebo o erro "File size exceeds the limit allowed". Como resolver?</strong></summary>
 
-کلاینت WebDAV پیش‌فرض ویندوز به صورت کارخانه‌ای انتقال تک‌فایل‌ها را به ۵۰ مگابایت محدود کرده است.  
-برای حذف کامل این محدودیت، کافیست فقط یک‌بار دستور زیر را در ترمینال اجرا کنید:
+O cliente WebDAV padrão do Windows limita transferências individuais a 50 MB de fábrica.  
+Para remover esse limite, execute apenas uma vez no terminal:
 
 ```bash
 python main.py fix-reg
 ```
 
-*(یا پاورشل را در حالت Run as Administrator باز کرده و دستور `Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\WebClient\Parameters" -Name "FileSizeLimitInBytes" -Value 4294967295 -Type DWord` را بزنید و سرویس WebClient را ری‌استارت کنید).*
+*(Ou abra o PowerShell como Administrador, execute `Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\WebClient\Parameters" -Name "FileSizeLimitInBytes" -Value 4294967295 -Type DWord` e reinicie o serviço `WebClient`.)*
 </details>
 
 <details>
-<summary><strong>س: آیا این برنامه هارد کامپیوتر من (درایو C) را پر می‌کند؟</strong></summary>
+<summary><strong>P: O programa enche o HD/SSD do meu computador (unidade C:)?</strong></summary>
 
-**خیر، مطلقاً خیر!** معماری CyDrive بر پایه **سیستم فایل مجازی ابری (Zero-Disk Cloud Streaming)** طراحی شده است. تمام فایل‌های شما فقط در تلگرام ذخیره می‌شوند و در دیتابیس محلی فقط شناسه‌ها و حجم آن‌ها ایندکس می‌شود (۰ بایت اشغال هارد). تنها در زمان باز کردن یا پخش یک فایل، بایت‌های آن به صورت زنده و آنلاین استریم می‌شوند و بافرهای آپلود بلافاصله پاک می‌شوند.
+**Não, de forma alguma!** A arquitetura do CyDrive é baseada em **Zero-Disk Cloud Streaming**. Todos os seus arquivos ficam exclusivamente nos servidores do Telegram; o banco SQLite local armazena apenas metadados e IDs (0 byte de armazenamento de arquivos). Ao abrir ou reproduzir um arquivo, os dados são transmitidos em streaming sob demanda, e os buffers de upload são limpos imediatamente.
 </details>
 
 <details>
-<summary><strong>س: آیا اکانت تلگرام من به دلیل استفاده از این ابزار بن (مسدود) می‌شود؟</strong></summary>
+<summary><strong>P: Minha conta do Telegram pode ser banida por usar esta ferramenta?</strong></summary>
 
-**خیر.** این ابزار از توکن رسمی بات تلگرام و کلاینت استاندارد MTProto بر پایه کتابخانه محبوب Telethon استفاده می‌کند. تمام محدودیت‌های نرخ ارسال تلگرام (FloodWait) رعایت شده و رفتار برنامه کاملاً استاندارد و قانونی است.
+**Não.** O projeto utiliza o token oficial de bot do Telegram e a biblioteca padrão MTProto (Telethon), respeitando rigorosamente os limites de taxa da API (`FloodWait`).
 </details>
 
 <details>
-<summary><strong>س: اگر در حین آپلود اتصال اینترنت قطع شود چه اتفاقی می‌افتد؟</strong></summary>
+<summary><strong>P: O que acontece se a internet cair durante um upload?</strong></summary>
 
-موتور SQLite تمام وضعیت فایل‌ها را ثبت می‌کند. به محض برقراری مجدد اینترنت، پردازش فایل‌های آپلود‌نشده از همان نقطه ادامه می‌یابد.
+O motor SQLite registra o estado de cada arquivo. Assim que a conexão for restabelecida, o processamento dos arquivos pendentes é retomado normalmente.
 </details>
 
 ---
 
-## 📁 ساختار فایل‌های پروژه
+## 📁 Estrutura de Arquivos do Projeto
 
 ```text
 CyDrive/
-├── assets/                     # بنرها، لوگوها و تصاویر پیش‌نمایش
+├── assets/                     # Banners, logotipos e capturas de tela
 │   ├── banner.jpg
 │   ├── logo.jpg
 │   ├── web_dashboard.png
 │   └── cli_preview.png
 ├── cydrive/
-│   ├── __init__.py             # اطلاعات ماژول و نگارش بسته
-│   ├── cli.py                  # رابط خط فرمان رنگی، هماهنگ‌کننده و جدول وضعیت
-│   ├── config.py               # مدیریت تنظیمات، اعتبارسنجی و ویزارد هوشمند
-│   ├── database.py             # موتور فراداده سلسله‌مراتبی SQLite در حالت WAL
-│   ├── crypto.py               # موتور رمزنگاری سرتاسری AES-256-GCM
-│   ├── chunker.py              # ماژول تقسیم فایل‌های حجیم بالای ۲ گیگابایت
-│   ├── telegram_client.py      # کلاینت ناهمگام MTProto تلگرام و کنترلر ربات
-│   ├── watcher.py              # مانیتورینگ رویدادهای زنده فایل سیستم و قفل فایل
-│   ├── cache_manager.py        # سیستم کش هوشمند بر اساس تقاضا (LRU Cache)
-│   ├── webdav_server.py        # سرور درایو مجازی WebDAV
-│   ├── web_ui/                 # داشبورد تحت وب سایبرپانکی
-│   │   ├── app.py              # سرور سبک aiohttp و وب‌سرویس REST
-│   │   ├── static/             # استایل‌های شیک CSS و کدهای تعاملی JS
-│   │   └── templates/index.html# قالب واکنش‌گرای پنل وب
+│   ├── __init__.py             # Metadados do pacote e versão
+│   ├── cli.py                  # Interface de linha de comando colorida e tabela de status
+│   ├── config.py               # Gerenciador de configuração, validação e assistente
+│   ├── database.py             # Motor VFS hierárquico SQLite em modo WAL
+│   ├── crypto.py               # Criptografia ponta a ponta AES-256-GCM
+│   ├── chunker.py              # Divisão em partes para arquivos > 2 GB
+│   ├── telegram_client.py      # Cliente assíncrono Telethon MTProto e controlador do bot
+│   ├── watcher.py              # Monitoramento de eventos em tempo real e verificação de trava
+│   ├── cache_manager.py        # Cache LRU inteligente sob demanda
+│   ├── webdav_server.py        # Servidor WebDAV de unidade virtual
+│   ├── web_ui/                 # Painel web cyberpunk
+│   │   ├── app.py              # Servidor REST leve em aiohttp
+│   │   ├── static/             # Estilos CSS e JavaScript interativo
+│   │   └── templates/index.html# Template HTML responsivo do painel
 │   └── platform/
-│       ├── windows.py          # تنظیمات رجیستری و ماونتر خودکار درایو ویندوز
-│       └── linux_mac.py        # ماونتر بومی دایرکتوری در لینوکس و مک‌او‌اس
-├── tests/                      # مجموعه تست‌های خودکار پروژه
+│       ├── windows.py          # Ajuste de Registro e montador de unidade no Windows
+│       └── linux_mac.py        # Montador nativo para Linux e macOS
+├── tests/                      # Suíte de testes automatizados
 │   ├── test_all_features.py
 │   └── test_web_ui.py
-├── main.py                     # نقطه ورود اصلی برنامه
-├── tgdrive.py                  # فایل ورود سازگار با نسخه‌های قبلی
-├── requirements.txt            # پکیج‌های پیش‌نیاز پایتون
-├── config.example.json         # نمونه فایل کانفیگ
-├── .gitignore                  # قوانین نادیده‌گیری فایل‌های محلی در گیت
-├── LICENSE                     # لایسنس متن‌باز MIT
-├── README.md                   # مستندات کامل فارسی
-└── README_EN.md                # مستندات کامل انگلیسی
+├── main.py                     # Ponto de entrada principal da aplicação
+├── tgdrive.py                  # Ponto de entrada compatível com versões anteriores
+├── requirements.txt            # Dependências Python
+├── config.example.json         # Arquivo de configuração de exemplo
+├── .gitignore                  # Regras de arquivos ignorados pelo Git
+├── LICENSE                     # Licença Open-Source MIT
+├── README.md                   # Documentação em inglês
+└── README.pt-BR.md             # Documentação em português do Brasil
 ```
 
 ---
 
-## 🤝 مشارکت در توسعه (Contributing)
+## 🤝 Contribuições
 
-از هرگونه مشارکت، گزارش باگ یا افزودن قابلیت‌های جدید با آغوش باز استقبال می‌کنیم!
-1. ریپازیتوری را Fork کنید.
-2. شاخه ویژگی خود را بسازید (`git checkout -b feature/NewFeature`).
-3. تغییرات را کامیت کنید (`git commit -m 'feat: Add NewFeature'`).
-4. به شاخه خود پوش کنید (`git push origin feature/NewFeature`).
-5. یک Pull Request ایجاد نمایید.
-
----
-
-## 🛡️ پروانه و لایسنس
-
-این پروژه تحت مجوز **MIT License** منتشر شده است. برای جزئیات بیشتر به فایل [`LICENSE`](LICENSE) مراجعه کنید.
+Contribuições, relatos de bugs e sugestões de novos recursos são muito bem-vindos!
+1. Faça um Fork do repositório.
+2. Crie sua branch de funcionalidade (`git checkout -b feature/NovoRecurso`).
+3. Faça o commit das alterações (`git commit -m 'feat: Add NovoRecurso'`).
+4. Envie para a sua branch (`git push origin feature/NovoRecurso`).
+5. Abra um Pull Request.
 
 ---
 
-## 🌐 ارتباط با ما و تیم توسعه
+## 🛡️ Licença
 
-- **توسعه‌داده‌شده توسط:** [تیم امنیت سایبری ساینت (Cynet Security Team)](https://cynetx.ir)
-- **گیت‌هاب رسمی:** [@thecynetx](https://github.com/thecynetx)
-- **ریپازیتوری پروژه:** [https://github.com/thecynetx/CyDrive](https://github.com/thecynetx/CyDrive)
-- **پشتیبانی و ایمیل:** [norahsfavi@gmail.com](mailto:norahsfavi@gmail.com)
+Este projeto é distribuído sob a licença **MIT License**. Consulte o arquivo [`LICENSE`](LICENSE) para mais detalhes.
+
+---
+
+## 🌐 Créditos e Links
+
+- **Autores Originais:** [Cynet Security Team](https://cynetx.ir) ([@thecynetx](https://github.com/thecynetx/CyDrive))
+- **Repositório do Fork:** [https://github.com/marlonvaughan/CyDrive](https://github.com/marlonvaughan/CyDrive)

@@ -43,7 +43,7 @@ function updateStatsUI(stats) {
     if (sizeEl) sizeEl.innerText = sizeStr;
 
     const storageDetailEl = document.getElementById("storage-detail");
-    if (storageDetailEl) storageDetailEl.innerText = `${sizeStr} / Unlimited`;
+    if (storageDetailEl) storageDetailEl.innerText = `${sizeStr} / Ilimitado`;
     
     // Calculate storage percentage (relative visual gauge, min 5%, up to realistic quota)
     const storageBar = document.getElementById("storage-bar");
@@ -98,14 +98,14 @@ function applyCurrentFilter() {
 function renderFilesTable(files) {
     const tbody = document.getElementById("files-tbody");
     const countLabel = document.getElementById("file-count-label");
-    if (countLabel) countLabel.innerText = `${files.length} items`;
+    if (countLabel) countLabel.innerText = `${files.length} itens`;
 
     if (!files || files.length === 0) {
         tbody.innerHTML = `
             <tr>
                 <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 3rem;">
                     <i class="fa-solid fa-folder-open" style="font-size: 2.2rem; margin-bottom: 0.8rem; display: block; color: var(--accent-cyan); opacity: 0.6;"></i>
-                    No files found in this view. Drag and drop files above to sync to Telegram Cloud!
+                    Nenhum arquivo encontrado nesta visualização. Arraste e solte arquivos acima para sincronizar com a nuvem do Telegram!
                 </td>
             </tr>
         `;
@@ -135,9 +135,9 @@ function renderFilesTable(files) {
                 <td>${statusBadge}</td>
                 <td>${dateStr}</td>
                 <td>
-                    ${!isDir ? `<a href="/api/download/${encName}" class="action-btn" title="Download"><i class="fa-solid fa-download"></i></a>` : ''}
-                    ${!isDir && isMedia(file.name) ? `<button class="action-btn" title="Stream Online" onclick="previewMedia('${encName}')"><i class="fa-solid fa-play"></i></button>` : ''}
-                    <button class="action-btn btn-delete" title="Delete from Cloud" onclick="deleteFile('${encName}')"><i class="fa-solid fa-trash-can"></i></button>
+                    ${!isDir ? `<a href="/api/download/${encName}" class="action-btn" title="Baixar"><i class="fa-solid fa-download"></i></a>` : ''}
+                    ${!isDir && isMedia(file.name) ? `<button class="action-btn" title="Reproduzir online" onclick="previewMedia('${encName}')"><i class="fa-solid fa-play"></i></button>` : ''}
+                    <button class="action-btn btn-delete" title="Excluir da nuvem" onclick="deleteFile('${encName}')"><i class="fa-solid fa-trash-can"></i></button>
                 </td>
             </tr>
         `;
@@ -203,7 +203,7 @@ function closeModal() {
 
 async function deleteFile(encodedName) {
     const fileName = decodeURIComponent(encodedName);
-    if (!confirm(`Are you sure you want to delete "${fileName}" from CyDrive Cloud?`)) {
+    if (!confirm(`Tem certeza de que deseja excluir "${fileName}" from CyDrive Cloud?`)) {
         return;
     }
 
@@ -217,7 +217,7 @@ async function deleteFile(encodedName) {
         if (res.ok) {
             loadDriveData();
         } else {
-            alert("Could not delete file from cloud.");
+            alert("Não foi possível excluir o arquivo da nuvem.");
         }
     } catch (err) {
         console.error("Delete error:", err);

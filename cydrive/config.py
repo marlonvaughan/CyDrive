@@ -72,7 +72,7 @@ class CyDriveConfig:
                     if data.get("bot_token") and data.get("chat_id"):
                         return cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
             except Exception as e:
-                print(f"[!] Warning reading config: {e}. Starting setup wizard.")
+                print(f"[!] Aviso ao ler a configuração: {e}. Iniciando assistente de configuração.")
 
         if prompt_if_missing:
             return cls.interactive_setup(file_path)
@@ -96,7 +96,7 @@ class CyDriveConfig:
             else:
                 print("⚠️ Warning: Bot tokens usually follow format '123456789:ABCdef...'")
                 confirm = input("👉 Keep this token anyway? (y/n): ").strip().lower()
-                if confirm == "y":
+                if confirm in ('s', 'sim', 'y', 'yes'):
                     break
                 bot_token = input("👉 Enter Telegram Bot Token: ").strip()
 
@@ -124,7 +124,7 @@ class CyDriveConfig:
         else:
             drive_letter = "N/A"
             is_server = input("👉 Running on remote Linux VPS/Server? Enable external Web UI access? (y/N): ").strip().lower()
-            if is_server == "y":
+            if is_server in ('s', 'sim', 'y', 'yes'):
                 webdav_host = "0.0.0.0"
                 web_ui_host = "0.0.0.0"
 
